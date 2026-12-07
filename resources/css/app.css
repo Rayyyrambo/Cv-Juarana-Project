@@ -76,7 +76,7 @@
     @apply w-full;
     @apply z-50;
     @apply bg-slate-200;
-    @apply rounded-xl;
+    @apply rounded-b-xl;
     top: 100%;
     transform: scaleY(0);
     transform-origin: top;
@@ -393,13 +393,13 @@
 
 /* Warna Area Track (Latar Scrollbar) */
 .overflow-y-auto::-webkit-scrollbar-track {
-    background: #e6e7eb;
+    background: #032774;
     border-radius: 8px;
 }
 
 /* Warna Batang Scrollbar (Thumb) */
 .overflow-y-auto::-webkit-scrollbar-thumb {
-    background: #334155;
+    background: #0460da;
     border-radius: 8px;
 }
 

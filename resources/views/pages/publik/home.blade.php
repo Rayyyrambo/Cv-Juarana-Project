@@ -69,16 +69,16 @@
     </section>
     {{-- end section - products --}}
 
-    <section class="w-full bg-blue-200  mt-12 mb-12 lg:px-12 py-10">
+    <section class="w-full bg-gradient-to-t from-sky-900  to-white mt-12  lg:px-12 py-10">
         <div class="w-full  flex justify-center items-center gap-2  ">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                 stroke="currentColor" class="lg:w-28 lg:h-28 w-16 text-sky-700">
                 <path stroke-linecap="round" stroke-linejoin="round"
                     d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.456-2.456L14.25 6l1.035-.259a3.375 3.375 0 0 0 2.456-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />
             </svg>
-            <div class="rounded-tr-3xl rounded-tl-lg rounded-bl-3xl rounded-br-lg bg-blue-600 px-1 py-2">
+            <div class="rounded-tr-3xl rounded-tl-lg rounded-bl-3xl rounded-br-lg bg-blue-400 px-1 py-2">
                 <h1
-                    class="lg:text-5xl text-2xl px-3 py-3 bg-blue-500 rounded-tr-3xl rounded-tl-lg rounded-bl-3xl rounded-br-lg text-white font-semibold italic">
+                    class="lg:text-5xl text-2xl px-3 py-3 bg-blue-200 rounded-tr-3xl rounded-tl-lg rounded-bl-3xl rounded-br-lg text-blue-900 font-semibold italic">
                     Location & Message</h1>
             </div>
         </div>
@@ -165,73 +165,83 @@
         </div>
         </div>
     </section>
+    {{-- <div class="w-full bg-gradient-to-b from-sky-900  to-white h-32">
+
+    </div> --}}
 
     {{-- star section 4 --}}
-    <div
-        class="conatiner w-4/5 scroll-animatedtwo rounded-xl relative bg-gradient-to-br shadow-2xl shadow-blue-300 mb-12 from-sky-500 via-sky-300 to-sky-500 mx-auto  px-2 py-8">
 
-        <div class="flex flex-wrap justify-center mb-5 ">
-            <div class="flex mb-12">
-                <svg class="w-40 lg:w-40  mx-auto loncat-loncat text-sky-800" fill="none" stroke="currentColor"
-                    stroke-width="2" viewBox="0 0 24 24" xmlns="http://w3.org">
+    {{-- end section 4 --}}
+
+    {{-- start section 5 --}}
+    <section id="comment"
+        class="relative  max-h-screen lg:max-h-dvh md:max-h-dvh   overflow-y-auto  bg-gradient-to-b from-sky-900  to-white px-4 py-10  ">
+        <section class="w-full flex flex-wrap justify-center   mb-5 ">
+            <div class="flex lg:mb-12">
+                <svg class="w-40 lg:w-40  mx-auto  text-cyan-200" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24" xmlns="http://w3.org">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.966L3 20l1.326-3.945A8.963 8.963 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z">
                     </path>
                 </svg>
-
             </div>
-            <hr class="h-48 lg:flex lg:justify-center lg:items-center bg-black hidden  mx-5" style="width: 3px; ">
+            <hr class="h-48 lg:flex lg:justify-center lg:items-center bg-cyan-500 hidden  mx-5" style="width: 3px; ">
             <div class="flex  flex-col justify-center items-center mx-5">
-                <p class="lg:text-6xl text-3xl text-center text-gray-800  font-semibold">Kata Mareka untuk</p>
-                <p class="lg:text-5xl text-3xl text-center text-blue-800 font-bold">Juarana Mandiri</p>
-
+                <p class="lg:text-6xl text-3xl text-center text-cyan-200  font-semibold">Kata Mareka untuk</p>
+                <p class="lg:text-5xl text-3xl text-center text-cyan-200 font-bold">Juarana Mandiri</p>
             </div>
+        </section>
+        <div id="sliderContainer"
+            class="mx-auto scroll-smooth snap-x snap-mandatory scrollbar-none grid max-w-7xl grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-12">
+
+            @forelse ($messages as $item)
+                @php($position = $loop->index % 6)
+                <div @class([
+                    'w-full rounded-lg border bg-sky-800 border-cyan-300 bg-white p-6 shadow-md transition-transform duration-300',
+                    'md:col-span-5 md:col-start-1 md:translate-y-4 md:rotate-2' =>
+                        $position === 0,
+                    'md:col-span-4 md:col-start-8 md:-translate-y-4 md:-rotate-1' =>
+                        $position === 1,
+                    'md:col-span-5 md:col-start-3 md:translate-y-1 md:-rotate-1' =>
+                        $position === 2,
+                    'md:col-span-4 md:col-start-9 md:-translate-y-6 md:rotate-2' =>
+                        $position === 3,
+                    'md:col-span-4 md:col-start-2 md:translate-y-5 md:-rotate-2' =>
+                        $position === 4,
+                    'md:col-span-5 md:col-start-7 md:translate-y-1 md:rotate-1' =>
+                        $position === 5,
+                ])>
+                    <h3 class="text-lg text-blue-800 font-semibold mb-2 bg-sky-300 px-2 py-2 w-20 text-center rounded-xl">
+                        {{ $item->user }}</h3>
+                    <h3 class="text-lg text-sky-400 mb-2">{{ $item->email }}</h3>
+                    <p class="text-white lg:text-lg md:text-md text-sm font-semibold">{{ $item->description }}</p>
+                </div>
+            @empty
+                <div class="w-full rounded-lg border border-cyan-300 bg-white p-6 shadow-md md:col-span-4 md:col-start-5">
+                    <h3 class="text-lg font-semibold mb-2">Belum ada pesan</h3>
+                </div>
+            @endforelse
+        </div>
+        <div class="  bottom-20 z-50 flex fixed lg:right-8 lg:bottom-32 right-2 loncat-loncat">
+            <a href="#comment" id="">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                    class="w-20 h-20 text-green-500">
+                    <path
+                        d="M4.913 2.658c2.075-.27 4.19-.408 6.337-.408 2.147 0 4.262.139 6.337.408 1.922.25 3.291 1.861 3.405 3.727a4.403 4.403 0 0 0-1.032-.211 50.89 50.89 0 0 0-8.42 0c-2.358.196-4.04 2.19-4.04 4.434v4.286a4.47 4.47 0 0 0 2.433 3.984L7.28 21.53A.75.75 0 0 1 6 21v-4.03a48.527 48.527 0 0 1-1.087-.128C2.905 16.58 1.5 14.833 1.5 12.862V6.638c0-1.97 1.405-3.718 3.413-3.979Z" />
+                    <path
+                        d="M15.75 7.5c-1.376 0-2.739.057-4.086.169C10.124 7.797 9 9.103 9 10.609v4.285c0 1.507 1.128 2.814 2.67 2.94 1.243.102 2.5.157 3.768.165l2.782 2.781a.75.75 0 0 0 1.28-.53v-2.39l.33-.026c1.542-.125 2.67-1.433 2.67-2.94v-4.286c0-1.505-1.125-2.811-2.664-2.94A49.392 49.392 0 0 0 15.75 7.5Z" />
+                </svg>
+            </a>
         </div>
 
+    </section>
+    {{-- end section 5 --}}
 
 
-        <div class="relative max-w-4xl  mx-auto">
-            <!-- Prev Button -->
-            <button id="prevBtn"
-                class="absolute  left-12 top-1/2 -translate-y-1/2 -translate-x-12 z-50  hover:bg-blue-700 hover:bg-opacity-25 hover:text-white text-blue-600 text-bold p-3 rounded-lg transition duration-300 ease-out focus:outline-none ">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                </svg>
-            </button>
+    <div class="w-full bg-gradient-to-b from-white  to-sky-700 h-60 mt-24">
 
-            <!-- Slider Container -->
-            <div id="sliderContainer"
-                class="flex  py-3 px-2 gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none pb-4">
-
-                @forelse ($messages as $item)
-                    <div
-                        class="flex-shrink-0 w-80 bg-white p-6 lg:rounded-lg shadow-md border border-cyan-300 snap-center">
-                        <h3
-                            class="text-lg text-blue-800 font-semibold mb-2 bg-sky-300 px-2 py-2 w-20 text-center rounded-xl">
-                            {{ $item->user }}</h3>
-                        <h3 class="text-lg  mb-2">{{ $item->email }}</h3>
-                        <p class="text-gray-600 text-sm font-semibold">{{ $item->description }}</p>
-                    </div>
-                @empty
-                    <div class="flex-shrink-0 w-80 bg-white p-6 shadow-md border border-cyan-300 snap-center">
-                        <h3 class="text-lg font-semibold mb-2">Belum ada pesan</h3>
-                    </div>
-                @endforelse
-
-            </div>
-
-            <!-- Next Button -->
-            <button id="nextBtn"
-                class="absolute ml-5 right-12 top-1/2 -translate-y-1/2 translate-x-12 z-50  hover:bg-blue-700 hover:bg-opacity-25 hover:text-white text-blue-600 text-bold p-3 rounded-lg transition-colors focus:outline-none ">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
-            </button>
-        </div>
     </div>
-    {{-- end section 4 --}}
+
     {{-- <div
         class="flex max-w-96 border-2 rounded-lg bg-gray-600 border-gray-200 py-3 px-2 gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scrollbar-none pb-4">
         <div class="flex-shrink-0 w-80 bg-white p-6 rounded-xl shadow-md border border-cyan-300 snap-center">

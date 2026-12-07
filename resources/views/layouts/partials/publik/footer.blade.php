@@ -1,4 +1,4 @@
-<footer class="w-full mx-auto bg-sky-700 pb-12 pt-12 px-3 mt-12  ">
+<footer class="w-full mx-auto bg-sky-700 pb-12 pt-12 px-3   ">
     <h1 class="text-4xl text-slate-200 font-bold text-start">CV. Juarana Mandiri</h1>
     <div class="w-full mt-2 mb-2 ">
         <p class="text-slate-300">JuaranaMandiri@gmail.ccom</p>

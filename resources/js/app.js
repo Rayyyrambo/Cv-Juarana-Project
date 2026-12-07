@@ -25,7 +25,7 @@ if (hamburger && navMenu) {
 }
 
 // menu-kategori-produk-detail
-const btnDropdown = document.querySelector(".btn-menuProduct");
+
 
 // kategori-menu/mobile categori
 const kategoriMenu = document.querySelector(".kategori-menu");
